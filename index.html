@@ -4,9 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Harshit Chess Playz</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>♟ Harshit Chess Playz</h1>
-  <p>Welcome to my Chess Game!</p>
+  <p class="subtitle">Choose your chess mode</p>
+
+  <button>Play vs Computer</button>
+  <button>Play with Friend</button>
+
+  <div class="board" id="board"></div>
+
+  <script>
+    const pieces = [
+      "♜","♞","♝","♛","♚","♝","♞","♜",
+      "♟","♟","♟","♟","♟","♟","♟","♟",
+      "","","","","","","","",
+      "","","","","","","","",
+      "","","","","","","","",
+      "","","","","","","","",
+      "♙","♙","♙","♙","♙","♙","♙","♙",
+      "♖","♘","♗","♕","♔","♗","♘","♖"
+    ];
+
+    const board = document.getElementById("board");
+
+    pieces.forEach((piece, i) => {
+      const square = document.createElement("div");
+      square.className = "square " +
+        ((Math.floor(i / 8) + i % 8) % 2 === 0 ? "light" : "dark");
+      square.textContent = piece;
+      board.appendChild(square);
+    });
+  </script>
 </body>
 </html>
